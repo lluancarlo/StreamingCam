@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+
+# Build output
+build/
+publish/
+
+# Created when the app runs
+settings.json
+log.txt

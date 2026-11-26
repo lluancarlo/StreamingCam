@@ -1,0 +1,7 @@
+{
+  "_help": "Every PNG in this folder can be added as an accessory. 'defaults' = starting size and position when it is added (a face in faces/faces.json can have its own 'accessory_defaults'). 'size' = width as a fraction of the face picture width. 'x' / 'y' = offset of the accessory's centre from the face picture's centre, as a fraction of the face width / height (negative y = up).",
+  "defaults": {
+    "sunglasses.png": {"size": 0.90, "x": 0.0, "y": -0.10},
+    "headset.png":    {"size": 1.45, "x": 0.0, "y": -0.13}
+  }
+}

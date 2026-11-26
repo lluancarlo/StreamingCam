@@ -1,0 +1,98 @@
+{
+  "_help": "2D faces. 'image' is relative to this folder. Positions are fractions of the image (0..1): x from the left, y from the top. 'size' = width of the pasted part as a fraction of the image width. left_eye / right_eye = the eye on the left / right side of the picture. 'accessory_defaults' = starting size/position of an accessory on this face (see accessories/accessories.json).",
+  "faces": [
+    {
+      "name": "Horse",
+      "image": "horse.png",
+      "left_eye": {
+        "x": 0.3,
+        "y": 0.426,
+        "size": 0.13
+      },
+      "right_eye": {
+        "x": 0.707,
+        "y": 0.423,
+        "size": 0.13
+      },
+      "mouth": {
+        "x": 0.51,
+        "y": 0.905,
+        "size": 0.2
+      },
+      "accessory_defaults": {
+        "sunglasses.png": {
+          "size": 0.9,
+          "x": 0.0,
+          "y": -0.1
+        },
+        "headset.png": {
+          "size": 1.45,
+          "x": 0.0,
+          "y": -0.13
+        }
+      }
+    },
+    {
+      "name": "Potato",
+      "image": "potato.png",
+      "left_eye": {
+        "x": 0.34,
+        "y": 0.39,
+        "size": 0.22
+      },
+      "right_eye": {
+        "x": 0.66,
+        "y": 0.39,
+        "size": 0.22
+      },
+      "mouth": {
+        "x": 0.5,
+        "y": 0.66,
+        "size": 0.34
+      },
+      "accessory_defaults": {
+        "sunglasses.png": {
+          "size": 0.71,
+          "x": 0.0,
+          "y": -0.128
+        },
+        "headset.png": {
+          "size": 1.7,
+          "x": 0.0,
+          "y": -0.22
+        }
+      }
+    },
+    {
+      "name": "Donald Trump",
+      "image": "donald_trump.png",
+      "left_eye": {
+        "x": 0.38,
+        "y": 0.487,
+        "size": 0.17
+      },
+      "right_eye": {
+        "x": 0.655,
+        "y": 0.487,
+        "size": 0.17
+      },
+      "mouth": {
+        "x": 0.535,
+        "y": 0.79,
+        "size": 0.25
+      },
+      "accessory_defaults": {
+        "sunglasses.png": {
+          "size": 0.61,
+          "x": 0.017,
+          "y": -0.033
+        },
+        "headset.png": {
+          "size": 1.7,
+          "x": 0.0,
+          "y": -0.15
+        }
+      }
+    }
+  ]
+}

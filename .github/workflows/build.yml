@@ -1,0 +1,43 @@
+name: Build StreamingCam.exe
+
+# Every push to main/master builds the exe to check it still works.
+# Pushing a version tag (e.g. v1.0.0) also publishes it as a GitHub Release.
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write   # needed to create the Release
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller==6.22.3
+
+      - name: Build the exe
+        run: pyinstaller StreamingCam.spec --noconfirm --distpath publish --workpath build
+
+      - name: Upload the exe (download it from this workflow run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: StreamingCam
+          path: publish/StreamingCam.exe
+          retention-days: 14
+
+      - name: Publish the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: publish/StreamingCam.exe
+          generate_release_notes: true
