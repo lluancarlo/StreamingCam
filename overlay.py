@@ -86,7 +86,9 @@ class FaceOverlay:
 
             # target on screen: the eye/mouth line from faces.json, width = paste width
             wd = spot["size"] * face.w * size
-            center = lin @ np.array([spot["x"] * face.w, spot["y"] * face.h - dy * wd], np.float32) + m[:, 2]
+            # eye distance: left eye moves left, right eye moves right (relative to the paste width)
+            dx = {"left_eye": -s.overlay_eye_spacing, "right_eye": s.overlay_eye_spacing}.get(slot, 0.0) * wd
+            center = lin @ np.array([spot["x"] * face.w + dx, spot["y"] * face.h - dy * wd], np.float32) + m[:, 2]
             U, V = lin[:, 0] * wd, lin[:, 1] * wd     # screen vectors: one paste width right / down
             tl = center + V * off - U / 2 - V * rel_h / 2
             ch, cw = crop.shape[:2]

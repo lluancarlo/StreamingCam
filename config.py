@@ -49,6 +49,7 @@ class Settings:
     overlay_mouth_size: float = 1.0
     overlay_eye_y: float = 0.0      # move up/down (relative to the eye size)
     overlay_mouth_y: float = 0.0
+    overlay_eye_spacing: float = 0.0  # move the eyes apart (+) or together (-), relative to the eye size
     overlay_eye_feather: float = 0.35     # softness of the cut-out edge
     overlay_mouth_feather: float = 0.35
     overlay_eye_brightness: float = 1.0   # brighten the pasted part (dark rooms)

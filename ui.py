@@ -259,6 +259,7 @@ class App(ctk.CTk):
         self._switch(p, "Real eyes", "overlay_eyes")
         self.set_eye_size = self._slider(p, "Eye size", "overlay_eye_size", 0.3, 3)
         self.set_eye_y = self._slider(p, "Eye up/down", "overlay_eye_y", -1, 1)
+        self.set_eye_spacing = self._slider(p, "Eye distance", "overlay_eye_spacing", -1, 1)
         self._slider(p, "Eye edge softness", "overlay_eye_feather", 0.05, 1)
         self._slider(p, "Eye brightness", "overlay_eye_brightness", 0.5, 3)
         self._switch(p, "Real mouth", "overlay_mouth")
@@ -266,7 +267,7 @@ class App(ctk.CTk):
         self.set_mouth_y = self._slider(p, "Mouth up/down", "overlay_mouth_y", -1, 1)
         self._slider(p, "Mouth edge softness", "overlay_mouth_feather", 0.05, 1)
         self._slider(p, "Mouth brightness", "overlay_mouth_brightness", 0.5, 3)
-        self._note(p, "Make the size and up/down values above the new default for this face:")
+        self._note(p, "Make the size, up/down and distance values above the new default for this face:")
         ctk.CTkButton(p, text="Save positions to faces.json", command=self._save_positions).pack(fill="x", pady=4)
 
     def _save_positions(self):
@@ -275,18 +276,19 @@ class App(ctk.CTk):
             faces = load_faces()
             face = next((f for f in faces if f["name"] == s.face_name), faces[0])
             h_over_w = Image.open(face["_path"]).height / Image.open(face["_path"]).width
-            for name, size, dy in (("left_eye", s.overlay_eye_size, s.overlay_eye_y),
-                                   ("right_eye", s.overlay_eye_size, s.overlay_eye_y),
-                                   ("mouth", s.overlay_mouth_size, s.overlay_mouth_y)):
+            for name, size, dy, dx in (("left_eye", s.overlay_eye_size, s.overlay_eye_y, -s.overlay_eye_spacing),
+                                       ("right_eye", s.overlay_eye_size, s.overlay_eye_y, s.overlay_eye_spacing),
+                                       ("mouth", s.overlay_mouth_size, s.overlay_mouth_y, 0.0)):
                 f = face.get(name)
                 if f:
                     f["size"] = round(f["size"] * size, 4)
+                    f["x"] = round(f["x"] + dx * f["size"], 4)
                     f["y"] = round(f["y"] - dy * f["size"] / h_over_w, 4)
             save_faces(faces)
         except Exception as e:
             self.engine.status = f"Could not save faces.json: {e}"
             return
-        for setter, v in ((self.set_eye_size, 1.0), (self.set_eye_y, 0.0),
+        for setter, v in ((self.set_eye_size, 1.0), (self.set_eye_y, 0.0), (self.set_eye_spacing, 0.0),
                           (self.set_mouth_size, 1.0), (self.set_mouth_y, 0.0)):
             setter(v)
         self.engine.reload_face()
